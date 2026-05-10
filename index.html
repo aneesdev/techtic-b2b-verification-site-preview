@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Techtic Verify — Primary Source Verification</title>
+  <meta name="description"
+    content="Authenticate degrees, licenses, and professional credentials directly from the issuing source. Regulator-trusted PSV by Techtic." />
+  <meta name="theme-color" content="#0A0711" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Roboto:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+        --font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+        --font-body: "Roboto", ui-sans-serif, system-ui, sans-serif;
+        --color-techtic-bg: #0a0711;
+        --color-techtic-surface: #2f2248;
+        --color-techtic-deep: #22143d;
+        --color-techtic-primary: #5f3e8b;
+        --color-techtic-accent: #f8344a;
+        --color-techtic-muted: #44404c;
+        --color-techtic-bloom-1: #583c87;
+        --color-techtic-bloom-2: #e45a84;
+        --color-techtic-bloom-3: #ffacac;
+      }
+
+      body {
+        font-family: var(--font-body);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-display);
+      }
+
+      @keyframes float-bloom {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0.35;
+        }
+        50% {
+          transform: translate(3%, -4%) scale(1.08);
+          opacity: 0.55;
+        }
+      }
+
+      .bloom {
+        animation: float-bloom 18s ease-in-out infinite;
+      }
+
+      .bloom-delay {
+        animation-delay: -7s;
+      }
+
+      .bloom-delay-2 {
+        animation-delay: -12s;
+      }
+    </style>
+</head>
+
+<body class="bg-techtic-bg text-white antialiased">
+  <!-- ambient gradient (aligned with Techtic hero bokeh tones) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+    <div class="bloom absolute -top-32 -left-24 h-[420px] w-[420px] rounded-full bg-techtic-bloom-1 blur-[100px]"></div>
+    <div
+      class="bloom bloom-delay absolute top-1/3 right-[-120px] h-[380px] w-[380px] rounded-full bg-techtic-bloom-2 blur-[110px]">
+    </div>
+    <div
+      class="bloom bloom-delay-2 absolute bottom-[-80px] left-1/3 h-[360px] w-[360px] rounded-full bg-techtic-bloom-3 blur-[120px] opacity-40">
+    </div>
+  </div>
+
+  <div class="relative">
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-techtic-bg/80 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+        <a href="index.html" class="flex shrink-0 items-center gap-3">
+          <img src="https://techticsa.com/wp-content/uploads/2024/03/6c93368d.png" alt="Techtic"
+            class="h-9 w-auto md:h-10" width="2325" height="700" />
+          <span
+            class="hidden rounded-sm border border-techtic-primary/60 bg-techtic-surface/80 px-2 py-1 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-white/90 sm:inline">
+            Verify
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-8 md:flex" aria-label="Primary">
+          <a href="#how-it-works" class="text-sm font-medium text-white/75 hover:text-white">How it works</a>
+          <a href="#coverage" class="text-sm font-medium text-white/75 hover:text-white">Coverage</a>
+          <a href="#compliance" class="text-sm font-medium text-white/75 hover:text-white">Compliance</a>
+          <a href="#contact" class="text-sm font-medium text-white/75 hover:text-white">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="https://techticsa.com/en/"
+            class="hidden text-sm font-medium text-white/70 hover:text-white lg:inline">Main site</a>
+          <a href="verify.html"
+            class="inline-flex items-center justify-center rounded-lg bg-techtic-accent px-4 py-2 font-display text-xs font-bold tracking-wide text-white shadow-md shadow-techtic-accent/20 transition hover:bg-white hover:text-techtic-accent md:text-[13px]">
+            Start verification
+          </a>
+
+          <button type="button" id="nav-toggle"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 md:hidden"
+            aria-expanded="false" aria-controls="mobile-nav">
+            <span class="sr-only">Open menu</span>
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="hidden border-t border-white/10 bg-techtic-deep/95 px-4 py-4 md:hidden">
+        <div class="flex flex-col gap-3 font-display text-sm font-medium">
+          <a href="#how-it-works" class="py-1 text-white/80">How it works</a>
+          <a href="#coverage" class="py-1 text-white/80">Coverage</a>
+          <a href="#compliance" class="py-1 text-white/80">Compliance</a>
+          <a href="#contact" class="py-1 text-white/80">Contact</a>
+          <a href="verify.html" class="py-1 text-techtic-accent">Start verification</a>
+          <a href="https://techticsa.com/en/" class="py-1 text-techtic-primary">Techtic corporate</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="relative overflow-hidden px-4 pb-20 pt-14 md:px-6 md:pb-28 md:pt-20">
+        <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
+          <div>
+            <p
+              class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-techtic-surface/60 px-3 py-1 font-display text-[11px] font-bold uppercase tracking-[0.14em] text-white/80">
+              <span class="h-1.5 w-1.5 rounded-full bg-techtic-accent"></span>
+              Primary Source Verification
+            </p>
+            <h1
+              class="font-display text-4xl font-extrabold leading-[1.15] tracking-tight text-white md:text-5xl lg:text-[52px] lg:leading-[1.2] lg:tracking-[-0.02em]">
+              Credentials verified at the source — built for regulators and workforce programs.
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/65">
+              Authenticate degrees, licenses, and professional credentials directly from the issuing authority. Techtic
+              Verify delivers structured evidence, audit trails, and predictable turnaround for healthcare, telecom,
+              engineering, and public-sector hiring pipelines.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="verify.html"
+                class="inline-flex items-center justify-center rounded-lg bg-techtic-accent px-7 py-3 font-display text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-techtic-accent/25 transition hover:bg-white hover:text-techtic-accent">
+                Start verification
+              </a>
+              <a href="#contact"
+                class="inline-flex items-center justify-center border-2 border-techtic-primary px-7 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:border-white hover:text-techtic-primary">
+                Talk to our team
+              </a>
+              <a href="#how-it-works"
+                class="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/5 px-7 py-3 font-display text-sm font-bold text-white/90 transition hover:border-white/40 hover:bg-white/10">
+                See the workflow
+              </a>
+            </div>
+            <dl class="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3">
+              <div class="rounded-lg border border-white/10 bg-techtic-surface/40 p-4 backdrop-blur-sm">
+                <dt class="font-display text-xs font-bold uppercase tracking-wider text-white/50">
+                  Direct-source checks
+                </dt>
+                <dd class="mt-1 font-display text-2xl font-bold text-white">Issuing body</dd>
+              </div>
+              <div class="rounded-lg border border-white/10 bg-techtic-surface/40 p-4 backdrop-blur-sm">
+                <dt class="font-display text-xs font-bold uppercase tracking-wider text-white/50">
+                  Evidence packaging
+                </dt>
+                <dd class="mt-1 font-display text-2xl font-bold text-white">Audit-ready</dd>
+              </div>
+              <div
+                class="col-span-2 rounded-lg border border-white/10 bg-techtic-surface/40 p-4 backdrop-blur-sm sm:col-span-1">
+                <dt class="font-display text-xs font-bold uppercase tracking-wider text-white/50">
+                  Operations scale
+                </dt>
+                <dd class="mt-1 font-display text-2xl font-bold text-white">530+ seats</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="relative">
+            <div
+              class="absolute inset-0 rounded-3xl bg-gradient-to-br from-techtic-primary/40 via-techtic-deep to-techtic-bg opacity-90 blur-2xl">
+            </div>
+            <div
+              class="relative overflow-hidden rounded-3xl border border-white/10 bg-techtic-deep/90 shadow-2xl shadow-black/40">
+              <div class="border-b border-white/10 bg-techtic-surface/50 px-6 py-4">
+                <p class="font-display text-xs font-bold uppercase tracking-[0.18em] text-white/55">
+                  Verification summary
+                </p>
+                <p class="mt-1 font-display text-lg font-semibold text-white">Professional license — sample output</p>
+              </div>
+              <div class="space-y-4 px-6 py-6">
+                <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+                  <div>
+                    <p class="text-sm text-white/50">Credential</p>
+                    <p class="font-display font-semibold text-white">Registered Nurse — Council registry</p>
+                  </div>
+                  <span
+                    class="shrink-0 rounded-sm bg-emerald-500/15 px-2 py-1 font-display text-[11px] font-bold uppercase tracking-wide text-emerald-300">Verified</span>
+                </div>
+                <div class="grid gap-3 text-sm">
+                  <div class="flex justify-between gap-4">
+                    <span class="text-white/45">Issuing authority</span>
+                    <span class="text-right font-medium text-white/85">Matched to official register</span>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <span class="text-white/45">Status &amp; dates</span>
+                    <span class="text-right font-medium text-white/85">Active · Good standing</span>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <span class="text-white/45">Reference IDs</span>
+                    <span class="text-right font-medium text-white/85">Masked in client reports</span>
+                  </div>
+                </div>
+                <div class="rounded-xl border border-techtic-primary/30 bg-techtic-bg/60 p-4">
+                  <p class="font-display text-[11px] font-bold uppercase tracking-wider text-techtic-primary">
+                    Audit trail
+                  </p>
+                  <p class="mt-2 text-sm leading-relaxed text-white/60">
+                    Timestamped contact logs, document lineage, and reviewer notes exportable for regulators and
+                    internal
+                    QA — aligned with how Techtic supports government and enterprise programs.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Values strip (mirrors corporate site messaging) -->
+      <section class="border-y border-white/10 bg-techtic-deep/80 px-4 py-14 md:px-6">
+        <div class="mx-auto max-w-6xl">
+          <h2
+            class="font-display text-center text-3xl font-bold tracking-tight text-white md:text-[38px] md:tracking-[-0.02em]">
+            Integrity, excellence, and adaptability — applied to every verification.
+          </h2>
+          <p class="mx-auto mt-4 max-w-3xl text-center text-white/60">
+            The same principles that drive Techtic’s digital transformation and outsourcing services underpin Techtic
+            Verify: transparent communication, dependable delivery, and secure handling of sensitive workforce data.
+          </p>
+          <div class="mt-12 grid gap-6 md:grid-cols-3">
+            <article class="border border-white/10 bg-techtic-surface/35 p-6">
+              <h3 class="font-display text-lg font-bold text-white">Integrity &amp; transparency</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/60">
+                Clear scopes, documented outcomes, and direct-source methodology your compliance teams can defend.
+              </p>
+            </article>
+            <article class="border border-white/10 bg-techtic-surface/35 p-6">
+              <h3 class="font-display text-lg font-bold text-white">Excellence in service</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/60">
+                Structured workflows, QA checkpoints, and operational depth across healthcare, telecom, and engineering
+                domains.
+              </p>
+            </article>
+            <article class="border border-white/10 bg-techtic-surface/35 p-6">
+              <h3 class="font-display text-lg font-bold text-white">Innovation &amp; adaptability</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/60">
+                Configurable forms, bulk intake, and integrations that flex as your hiring programs evolve.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section id="how-it-works" class="scroll-mt-24 px-4 py-20 md:px-6">
+        <div class="mx-auto max-w-6xl">
+          <div class="max-w-2xl">
+            <h2 class="font-display text-3xl font-bold tracking-tight text-white md:text-[38px] md:tracking-[-0.02em]">
+              Seamless process from intake to signed-off evidence.
+            </h2>
+            <p class="mt-4 text-white/60">
+              Modeled on Techtic’s Discovery → Strategy → Development → Launch rhythm, condensed into a verification
+              pipeline your teams can operationalize quickly.
+            </p>
+          </div>
+          <ol class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <li class="relative border border-white/10 bg-techtic-surface/25 p-6 pt-10">
+              <span
+                class="absolute left-6 top-0 flex h-8 w-8 -translate-y-1/2 items-center justify-center bg-techtic-primary font-display text-sm font-bold text-white">1</span>
+              <h3 class="font-display text-lg font-bold text-white">Discovery</h3>
+              <p class="mt-2 text-sm text-white/60">Define credential types, jurisdictions, SLAs, and evidence format.
+              </p>
+            </li>
+            <li class="relative border border-white/10 bg-techtic-surface/25 p-6 pt-10">
+              <span
+                class="absolute left-6 top-0 flex h-8 w-8 -translate-y-1/2 items-center justify-center bg-techtic-primary font-display text-sm font-bold text-white">2</span>
+              <h3 class="font-display text-lg font-bold text-white">Strategy</h3>
+              <p class="mt-2 text-sm text-white/60">Route each case to the correct issuing pathway and reviewer
+                skillset.</p>
+            </li>
+            <li class="relative border border-white/10 bg-techtic-surface/25 p-6 pt-10">
+              <span
+                class="absolute left-6 top-0 flex h-8 w-8 -translate-y-1/2 items-center justify-center bg-techtic-primary font-display text-sm font-bold text-white">3</span>
+              <h3 class="font-display text-lg font-bold text-white">Development</h3>
+              <p class="mt-2 text-sm text-white/60">Execute primary-source contacts, capture proofs, and resolve
+                discrepancies.</p>
+            </li>
+            <li class="relative border border-white/10 bg-techtic-surface/25 p-6 pt-10">
+              <span
+                class="absolute left-6 top-0 flex h-8 w-8 -translate-y-1/2 items-center justify-center bg-techtic-accent font-display text-sm font-bold text-white">4</span>
+              <h3 class="font-display text-lg font-bold text-white">Launch</h3>
+              <p class="mt-2 text-sm text-white/60">Deliver finalized packets to your ATS, HRIS, or secure workspace.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Coverage -->
+      <section id="coverage" class="scroll-mt-24 border-t border-white/10 bg-techtic-deep/60 px-4 py-20 md:px-6">
+        <div class="mx-auto max-w-6xl">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-white md:text-[38px] md:tracking-[-0.02em]">
+            What we verify
+          </h2>
+          <p class="mt-4 max-w-2xl text-white/60">
+            Representative credential families — extend coverage during onboarding based on your policy catalog.
+          </p>
+          <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <article
+              class="group border border-white/10 bg-techtic-bg/40 p-6 transition hover:border-techtic-primary/50">
+              <h3 class="font-display text-xl font-bold text-white">Education &amp; training</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/60">
+                Degrees, transcripts, and professional training certificates confirmed with universities and boards.
+              </p>
+            </article>
+            <article
+              class="group border border-white/10 bg-techtic-bg/40 p-6 transition hover:border-techtic-primary/50">
+              <h3 class="font-display text-xl font-bold text-white">Licenses &amp; registrations</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/60">
+                Medical, technical, and vocational licenses checked against live registries and councils.
+              </p>
+            </article>
+            <article
+              class="group border border-white/10 bg-techtic-bg/40 p-6 transition hover:border-techtic-primary/50">
+              <h3 class="font-display text-xl font-bold text-white">Employment &amp; sanctions</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/60">
+                Employment history corroboration and screening adjacent checks coordinated with your risk framework.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compliance -->
+      <section id="compliance" class="scroll-mt-24 px-4 py-20 md:px-6">
+        <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
+          <div>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-white md:text-[38px] md:tracking-[-0.02em]">
+              Built for governance-heavy environments.
+            </h2>
+            <p class="mt-4 text-white/60">
+              Techtic serves government sectors and major enterprises across the Kingdom and broader programs — Techtic
+              Verify inherits that operational discipline.
+            </p>
+            <ul class="mt-8 space-y-4 text-sm text-white/70">
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-techtic-accent"></span>
+                Role-based access, encryption in transit, and retention policies tuned to your DPA.
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-techtic-primary"></span>
+                Case ownership, escalation paths, and QA sampling for high-risk credentials.
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-techtic-bloom-3"></span>
+                Reporting exports compatible with audit requests and internal control testing.
+              </li>
+            </ul>
+          </div>
+          <div class="border border-techtic-muted/80 bg-techtic-surface/30 p-8">
+            <p class="font-display text-xs font-bold uppercase tracking-[0.2em] text-techtic-primary">
+              Why organizations choose Techtic
+            </p>
+            <p class="mt-4 text-lg leading-relaxed text-white/80">
+              “Techtic, the trusted technology bridge for government sectors and major companies in business solutions.”
+            </p>
+            <p class="mt-6 text-sm text-white/50">
+              — positioning from
+              <a href="https://techticsa.com/en/"
+                class="text-white underline-offset-4 hover:text-techtic-primary hover:underline">techticsa.com</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="scroll-mt-24 border-t border-white/10 bg-techtic-deep px-4 py-20 md:px-6">
+        <div class="mx-auto max-w-6xl">
+          <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+            <div>
+              <h2
+                class="font-display text-3xl font-bold tracking-tight text-white md:text-[38px] md:tracking-[-0.02em]">
+                Start a verification pilot.
+              </h2>
+              <p class="mt-4 text-white/60">
+                Share your volumes, credential mix, and jurisdictions. We’ll respond with scope, SLAs, and a sample
+                evidence pack.
+              </p>
+              <div class="mt-10 space-y-4 text-sm text-white/70">
+                <p>
+                  <span class="font-display font-semibold text-white">Head office</span><br />
+                  AlBaraka Complex, Anas bin Malik Road, Al Yasmin<br />
+                  Riyadh, Saudi Arabia
+                </p>
+                <p>
+                  <span class="font-display font-semibold text-white">Email</span><br />
+                  <a href="mailto:info@techticsa.com"
+                    class="text-white hover:text-techtic-primary">info@techticsa.com</a>
+                </p>
+                <p class="text-white/45">
+                  Techtic is a trademark owned by Technique Communications and Information Technology. Commercial
+                  Register
+                  No. 1010823433.
+                </p>
+              </div>
+            </div>
+            <form class="border border-white/10 bg-techtic-bg/50 p-6 md:p-8" action="#" method="post">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block sm:col-span-1">
+                  <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/55">First
+                    name</span>
+                  <input type="text" name="first_name" autocomplete="given-name"
+                    class="mt-2 w-full border border-techtic-muted bg-techtic-surface px-3 py-2.5 text-sm text-white outline-none focus:border-techtic-primary" />
+                </label>
+                <label class="block sm:col-span-1">
+                  <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/55">Last
+                    name</span>
+                  <input type="text" name="last_name" autocomplete="family-name"
+                    class="mt-2 w-full border border-techtic-muted bg-techtic-surface px-3 py-2.5 text-sm text-white outline-none focus:border-techtic-primary" />
+                </label>
+                <label class="block sm:col-span-2">
+                  <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/55">Work
+                    email</span>
+                  <input type="email" name="email" autocomplete="email"
+                    class="mt-2 w-full border border-techtic-muted bg-techtic-surface px-3 py-2.5 text-sm text-white outline-none focus:border-techtic-primary" />
+                </label>
+                <label class="block sm:col-span-2">
+                  <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/55">Mobile</span>
+                  <input type="tel" name="phone" autocomplete="tel"
+                    class="mt-2 w-full border border-techtic-muted bg-techtic-surface px-3 py-2.5 text-sm text-white outline-none focus:border-techtic-primary" />
+                </label>
+                <label class="block sm:col-span-2">
+                  <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/55">Message</span>
+                  <textarea name="message" rows="4"
+                    class="mt-2 w-full border border-techtic-muted bg-techtic-surface px-3 py-2.5 text-sm text-white outline-none focus:border-techtic-primary"></textarea>
+                </label>
+              </div>
+              <button type="submit"
+                class="mt-6 w-full border-2 border-techtic-primary bg-transparent py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:border-white hover:text-techtic-primary sm:w-auto sm:px-10">
+                Send inquiry
+              </button>
+              <p class="mt-4 text-xs text-white/40">
+                Static demo form — wire this action to your endpoint or form provider when you deploy.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-techtic-bg px-4 py-10 md:px-6">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-4">
+          <img
+            src="https://techticsa.com/cdn-cgi/image/format=auto,quality=90/wp-content/uploads/2024/03/6c93368d-2048x617.png"
+            alt="" class="h-14 w-auto opacity-90" width="200" height="200" />
+          <div>
+            <p class="font-display font-bold text-white">Techtic</p>
+            <p class="text-sm text-white/50">Tech leadership simplifying verification — built in Saudi Arabia, trusted
+              globally.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-6 text-sm text-white/55">
+
+          <a href="https://twitter.com/techtic_sa" class="hover:text-white">X</a>
+          <a href="https://www.instagram.com/techtic_sa" class="hover:text-white">Instagram</a>
+          <a href="https://www.linkedin.com/company/techtic-sa-7432772b8/" class="hover:text-white">LinkedIn</a>
+        </div>
+      </div>
+      <p class="mx-auto mt-8 max-w-6xl text-center text-xs text-white/35 md:text-left">
+        © 2026 Techtic.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var panel = document.getElementById("mobile-nav");
+      if (!toggle || !panel) return;
+      toggle.addEventListener("click", function () {
+        var open = panel.classList.toggle("hidden");
+        toggle.setAttribute("aria-expanded", open ? "false" : "true");
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Start verification — Techtic Verify</title>
+    <meta name="description" content="Submit a primary source verification request with Techtic Verify." />
+    <meta name="theme-color" content="#0A0711" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Roboto:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-display: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+        --font-body: "Roboto", ui-sans-serif, system-ui, sans-serif;
+        --color-techtic-bg: #0a0711;
+        --color-techtic-surface: #2f2248;
+        --color-techtic-deep: #22143d;
+        --color-techtic-primary: #5f3e8b;
+        --color-techtic-accent: #f8344a;
+        --color-techtic-muted: #44404c;
+      }
+      body {
+        font-family: var(--font-body);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-techtic-bg text-white antialiased">
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-techtic-bg/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-4 md:px-6">
+        <a href="index.html" class="flex shrink-0 items-center gap-2 md:gap-3">
+          <img
+            src="https://techticsa.com/wp-content/uploads/2024/03/6c93368d.png"
+            alt="Techtic"
+            class="h-8 w-auto md:h-9"
+            width="2325"
+            height="700"
+          />
+          <span
+            class="rounded-sm border border-techtic-accent/70 px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-techtic-accent md:text-[11px]"
+            >Verify</span
+          >
+        </a>
+
+        <div id="progress-wrap" class="flex flex-1 justify-center px-2" aria-hidden="true">
+          <div class="flex w-full max-w-[200px] gap-1.5 sm:max-w-xs">
+            <div class="progress-segment h-1 flex-1 rounded-full bg-white/15 transition-colors" data-i="1"></div>
+            <div class="progress-segment h-1 flex-1 rounded-full bg-white/15 transition-colors" data-i="2"></div>
+            <div class="progress-segment h-1 flex-1 rounded-full bg-white/15 transition-colors" data-i="3"></div>
+            <div class="progress-segment h-1 flex-1 rounded-full bg-white/15 transition-colors" data-i="4"></div>
+          </div>
+        </div>
+
+        <div class="flex w-[72px] shrink-0 justify-end md:w-24">
+          <a
+            href="index.html"
+            class="font-display text-xs font-medium text-white/50 hover:text-white md:text-sm"
+            >Exit</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-4xl px-4 py-8 md:px-6 md:py-12">
+      <!-- Step 1 -->
+      <section id="panel-1" class="step-panel" data-step="1">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-techtic-accent">Step 1 · Services</p>
+        <h1 class="mt-2 font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
+          What would you like to verify?
+        </h1>
+        <p class="mt-3 text-white/60">Select one or more services. You can bundle them into a single request.</p>
+
+        <div class="mt-8 space-y-4" id="service-list">
+          <button
+            type="button"
+            class="service-card flex w-full flex-col gap-4 rounded-xl border border-white/10 bg-techtic-deep/80 p-4 text-left transition hover:border-techtic-primary/40 sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+            data-id="academic"
+            data-price="100"
+            aria-pressed="false"
+          >
+            <div
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-techtic-surface text-techtic-accent ring-1 ring-white/10"
+            >
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 14l9-5-9-5-9 5 9 5z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                  d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 class="font-display text-lg font-bold text-white">Academic credential verification</h2>
+              <p class="mt-1 text-sm text-white/55">
+                Degrees, diplomas, and transcripts verified directly with the issuing university.
+              </p>
+              <p class="mt-3 font-display text-[11px] font-semibold uppercase tracking-wider text-white/40">
+                Turnaround: 5–10 business days
+              </p>
+            </div>
+            <div class="flex shrink-0 items-center gap-4 sm:flex-col sm:items-end">
+              <span class="font-display text-lg font-bold text-white">$100 USD</span>
+              <span
+                class="selection-ring flex h-8 w-8 items-center justify-center rounded-full border-2 border-white/25 bg-transparent transition"
+                aria-hidden="true"
+              >
+                <svg class="check-icon hidden h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="service-card flex w-full flex-col gap-4 rounded-xl border border-white/10 bg-techtic-deep/80 p-4 text-left transition hover:border-techtic-primary/40 sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+            data-id="employment"
+            data-price="150"
+            aria-pressed="false"
+          >
+            <div
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-techtic-surface text-techtic-accent ring-1 ring-white/10"
+            >
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 class="font-display text-lg font-bold text-white">Pre-employment / experience verification</h2>
+              <p class="mt-1 text-sm text-white/55">
+                Tenure, position, and reason-for-leaving verified directly with prior employers.
+              </p>
+              <p class="mt-3 font-display text-[11px] font-semibold uppercase tracking-wider text-white/40">
+                Turnaround: 3–7 business days
+              </p>
+            </div>
+            <div class="flex shrink-0 items-center gap-4 sm:flex-col sm:items-end">
+              <span class="font-display text-lg font-bold text-white">$150 USD</span>
+              <span
+                class="selection-ring flex h-8 w-8 items-center justify-center rounded-full border-2 border-white/25 bg-transparent transition"
+                aria-hidden="true"
+              >
+                <svg class="check-icon hidden h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="service-card flex w-full flex-col gap-4 rounded-xl border border-white/10 bg-techtic-deep/80 p-4 text-left transition hover:border-techtic-primary/40 sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+            data-id="driving"
+            data-price="80"
+            aria-pressed="false"
+          >
+            <div
+              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-techtic-surface text-techtic-accent ring-1 ring-white/10"
+            >
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"
+                />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 class="font-display text-lg font-bold text-white">Driving license verification</h2>
+              <p class="mt-1 text-sm text-white/55">
+                Validity and good-standing of driving licenses with the issuing authority.
+              </p>
+              <p class="mt-3 font-display text-[11px] font-semibold uppercase tracking-wider text-white/40">
+                Turnaround: 2–5 business days
+              </p>
+            </div>
+            <div class="flex shrink-0 items-center gap-4 sm:flex-col sm:items-end">
+              <span class="font-display text-lg font-bold text-white">$80 USD</span>
+              <span
+                class="selection-ring flex h-8 w-8 items-center justify-center rounded-full border-2 border-white/25 bg-transparent transition"
+                aria-hidden="true"
+              >
+                <svg class="check-icon hidden h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <div
+          class="mt-8 flex flex-col gap-4 rounded-xl border border-techtic-accent/40 bg-techtic-deep/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <p class="font-display text-[11px] font-bold uppercase tracking-wider text-white/45">Order total</p>
+            <p class="font-display text-2xl font-bold text-white" id="order-total-display">$0 USD</p>
+          </div>
+          <p class="text-sm text-white/50" id="order-count-display">0 services selected</p>
+        </div>
+
+        <footer class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <a href="index.html" class="inline-flex items-center gap-2 font-display text-sm font-medium text-white/55 hover:text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            Back
+          </a>
+          <button
+            type="button"
+            id="btn-continue-1"
+            disabled
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-techtic-accent px-8 py-3 font-display text-sm font-bold text-white shadow-lg shadow-techtic-accent/25 disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-[160px]"
+          >
+            Continue
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </footer>
+      </section>
+
+      <!-- Step 2 -->
+      <section id="panel-2" class="step-panel hidden" data-step="2">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-techtic-accent">Step 2 · Details &amp; documents</p>
+        <h1 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Your information</h1>
+        <p class="mt-3 text-white/60">We use these to contact you and the issuing authority.</p>
+
+        <div class="mt-8 space-y-6">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/50">Full name</span>
+              <input
+                id="field-name"
+                type="text"
+                autocomplete="name"
+                placeholder="As it appears on the credential"
+                class="mt-2 w-full rounded-lg border border-techtic-muted bg-techtic-surface px-3 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-techtic-primary"
+              />
+            </label>
+            <label class="block">
+              <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/50">Email</span>
+              <input
+                id="field-email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="mt-2 w-full rounded-lg border border-techtic-muted bg-techtic-surface px-3 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-techtic-primary"
+              />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/50">Phone number</span>
+            <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+              <select
+                id="field-phone-cc"
+                class="w-full shrink-0 rounded-lg border border-techtic-muted bg-techtic-surface px-3 py-3 text-sm text-white outline-none focus:border-techtic-primary sm:w-44"
+              >
+                <option value="+966">+966 SA</option>
+                <option value="+971">+971 AE</option>
+                <option value="+1">+1 US</option>
+                <option value="+44">+44 UK</option>
+              </select>
+              <input
+                id="field-phone"
+                type="tel"
+                autocomplete="tel-national"
+                placeholder="5x xxx xxxx"
+                class="min-w-0 flex-1 rounded-lg border border-techtic-muted bg-techtic-surface px-3 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-techtic-primary"
+              />
+            </div>
+          </label>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/50">Country of issuance</span>
+              <select
+                id="field-country"
+                class="mt-2 w-full rounded-lg border border-techtic-muted bg-techtic-surface px-3 py-3 text-sm text-white outline-none focus:border-techtic-primary"
+              >
+                <option value="SA">Saudi Arabia</option>
+                <option value="AE">United Arab Emirates</option>
+                <option value="US">United States</option>
+                <option value="GB">United Kingdom</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/50">Issuing authority</span>
+              <input
+                id="field-issuer"
+                type="text"
+                placeholder="University, ministry, or licensing board"
+                class="mt-2 w-full rounded-lg border border-techtic-muted bg-techtic-surface px-3 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-techtic-primary"
+              />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/50">Credential reference / number (optional)</span>
+            <input
+              id="field-ref"
+              type="text"
+              placeholder="License or certificate number"
+              class="mt-2 w-full rounded-lg border border-techtic-muted bg-techtic-surface px-3 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-techtic-primary"
+            />
+          </label>
+
+          <label class="block">
+            <span class="font-display text-[11px] font-bold uppercase tracking-wider text-white/50">Notes (optional)</span>
+            <textarea
+              id="field-notes"
+              rows="3"
+              placeholder="Anything our verification team should know"
+              class="mt-2 w-full rounded-lg border border-techtic-muted bg-techtic-surface px-3 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-techtic-primary"
+            ></textarea>
+          </label>
+
+          <div>
+            <h2 class="font-display text-xl font-bold text-white">Documents</h2>
+            <p class="mt-1 text-sm text-white/55">PDF, JPG or PNG. Up to 10 MB each.</p>
+
+            <div class="mt-6 space-y-6">
+              <div class="rounded-xl border border-dashed border-white/20 bg-techtic-deep/40 p-5">
+                <p class="font-display text-sm font-semibold text-white">Credential &amp; ID <span class="text-techtic-accent">(required)</span></p>
+                <p class="mt-1 text-xs text-white/45">Scanned credential and ID/passport.</p>
+                <label class="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-white/15 bg-techtic-surface/50 py-8 transition hover:border-techtic-primary/50">
+                  <svg class="mb-2 h-8 w-8 text-techtic-accent/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span class="text-sm text-white/60">Click to upload</span>
+                  <input id="file-cred" type="file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" />
+                </label>
+                <div id="file-cred-name" class="mt-2 hidden text-sm text-white/70"></div>
+              </div>
+
+              <div class="rounded-xl border-2 border-techtic-accent/50 bg-techtic-deep/40 p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p class="font-display text-sm font-semibold text-white">Disclosure letter <span class="text-techtic-accent">(required)</span></p>
+                    <p class="mt-1 text-xs text-white/45">Upload signed disclosure letter.</p>
+                  </div>
+                  <button
+                    type="button"
+                    id="btn-download-letter"
+                    class="shrink-0 rounded-lg border-2 border-techtic-accent px-4 py-2 font-display text-xs font-bold uppercase tracking-wide text-techtic-accent transition hover:bg-techtic-accent hover:text-white"
+                  >
+                    Download letter
+                  </button>
+                </div>
+                <label class="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-techtic-accent/40 bg-techtic-surface/50 py-8 transition hover:border-techtic-accent">
+                  <svg class="mb-2 h-8 w-8 text-techtic-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span class="text-sm text-white/70">Upload signed PDF or scan</span>
+                  <input id="file-disc" type="file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" />
+                </label>
+                <div id="file-disc-name" class="mt-2 hidden text-sm text-white/70"></div>
+              </div>
+
+              <div class="rounded-xl border border-dashed border-white/20 bg-techtic-deep/40 p-5">
+                <p class="font-display text-sm font-semibold text-white">Supporting attachments <span class="text-white/40">(optional)</span></p>
+                <p class="mt-1 text-xs text-white/45">Transcripts, employment letters, training records, etc.</p>
+                <label class="mt-4 flex cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-white/15 bg-techtic-surface/50 py-8 transition hover:border-techtic-primary/50">
+                  <svg class="mb-2 h-8 w-8 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  <span class="text-sm text-white/60">Click to upload</span>
+                  <input id="file-supp" type="file" accept=".pdf,.jpg,.jpeg,.png" class="hidden" />
+                </label>
+                <div id="file-supp-name" class="mt-2 hidden text-sm text-white/70"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <button type="button" class="btn-back inline-flex items-center gap-2 font-display text-sm font-medium text-white/55 hover:text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            Back
+          </button>
+          <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <p class="text-center text-sm text-white/50 sm:mr-4 sm:text-right">
+              Total <span class="font-display font-bold text-white" id="footer-total-2">$0 USD</span>
+            </p>
+            <button
+              type="button"
+              id="btn-continue-2"
+              class="inline-flex items-center justify-center gap-2 rounded-lg bg-techtic-accent px-8 py-3 font-display text-sm font-bold text-white shadow-lg shadow-techtic-accent/25 sm:min-w-[160px]"
+            >
+              Continue
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Step 3 -->
+      <section id="panel-3" class="step-panel hidden" data-step="3">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-techtic-accent">Step 3 · Consent</p>
+        <h1 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Your consent matters.</h1>
+        <p class="mt-3 text-white/60">
+          Before we contact any issuing authority on your behalf, we need your explicit permission.
+        </p>
+
+        <div class="mt-8 space-y-4">
+          <div class="rounded-xl border border-techtic-primary/50 bg-techtic-surface/30 p-5">
+            <div class="flex gap-4">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-techtic-accent/15 text-techtic-accent">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="font-display text-lg font-bold text-white">Encrypted &amp; auditable</h2>
+                <p class="mt-2 text-sm leading-relaxed text-white/55">
+                  All data is encrypted in transit and at rest. Every consent action is timestamped and logged.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <label
+            class="consent-card flex cursor-pointer gap-4 rounded-xl border border-white/10 bg-techtic-deep/60 p-5 transition has-[:checked]:border-techtic-accent has-[:checked]:ring-1 has-[:checked]:ring-techtic-accent/40"
+          >
+            <input type="checkbox" id="consent-auth" class="consent-cb sr-only" />
+            <span class="consent-ring mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-white/30">
+              <svg class="consent-tick hidden h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-2">
+                <span class="font-display font-semibold text-white">I authorize Techtic to verify my credentials</span>
+                <span class="rounded bg-techtic-accent/20 px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wide text-techtic-accent">Required</span>
+              </span>
+              <p class="mt-2 text-sm text-white/55">
+                I authorize Techtic to contact the issuing authorities, regulators, and prior employers listed in my request
+                to verify my credentials.
+              </p>
+            </div>
+          </label>
+
+          <label
+            class="consent-card flex cursor-pointer gap-4 rounded-xl border border-white/10 bg-techtic-deep/60 p-5 transition has-[:checked]:border-techtic-accent has-[:checked]:ring-1 has-[:checked]:ring-techtic-accent/40"
+          >
+            <input type="checkbox" id="consent-terms" class="consent-cb sr-only" />
+            <span class="consent-ring mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-white/30">
+              <svg class="consent-tick hidden h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <span class="flex flex-wrap items-center gap-2">
+                <span class="font-display font-semibold text-white">I accept the Terms of Service and Privacy Policy</span>
+                <span class="rounded bg-techtic-accent/20 px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wide text-techtic-accent">Required</span>
+              </span>
+              <p class="mt-2 text-sm text-white/55">
+                I have read and accept how Techtic processes, stores, and shares my data, including cross-border transfers
+                when necessary.
+              </p>
+            </div>
+          </label>
+
+          <label
+            class="consent-card flex cursor-pointer gap-4 rounded-xl border border-white/10 bg-techtic-deep/60 p-5 transition has-[:checked]:border-techtic-accent has-[:checked]:ring-1 has-[:checked]:ring-techtic-accent/40"
+          >
+            <input type="checkbox" id="consent-updates" class="consent-cb sr-only" />
+            <span class="consent-ring mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-white/30">
+              <svg class="consent-tick hidden h-3.5 w-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <div class="min-w-0 flex-1">
+              <span class="font-display font-semibold text-white">Contact me with status updates (recommended)</span>
+              <p class="mt-2 text-sm text-white/55">
+                Email and SMS notifications for each milestone. You can opt out anytime.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        <p id="consent-error" class="mt-4 hidden text-sm text-techtic-accent">Please accept the required consents to continue.</p>
+
+        <footer class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <button type="button" class="btn-back inline-flex items-center gap-2 font-display text-sm font-medium text-white/55 hover:text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            Back
+          </button>
+          <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <p class="text-center text-sm text-white/50 sm:mr-4">
+              Total <span class="font-display font-bold text-white" id="footer-total-3">$0 USD</span>
+            </p>
+            <button
+              type="button"
+              id="btn-continue-3"
+              class="inline-flex items-center justify-center gap-2 rounded-lg bg-techtic-accent px-8 py-3 font-display text-sm font-bold text-white shadow-lg shadow-techtic-accent/25 sm:min-w-[160px]"
+            >
+              Continue
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Step 4 -->
+      <section id="panel-4" class="step-panel hidden" data-step="4">
+        <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-techtic-accent">Final step</p>
+        <h1 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Review &amp; submit</h1>
+        <p class="mt-3 text-white/60">Make sure everything is correct. After submission, you will receive a tracking number.</p>
+
+        <div class="mt-8 space-y-6">
+          <div class="rounded-xl border border-white/10 bg-techtic-deep/70 p-6">
+            <p class="font-display text-[11px] font-bold uppercase tracking-wider text-white/45">Selected services</p>
+            <ul id="review-services" class="mt-4 space-y-3"></ul>
+            <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+              <span class="font-display font-semibold text-white">Total</span>
+              <span class="font-display text-xl font-bold text-white" id="review-total">$0 USD</span>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-white/10 bg-techtic-deep/50 p-6">
+            <dl id="review-details" class="grid gap-4 text-sm sm:grid-cols-2"></dl>
+          </div>
+
+          <div class="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <p class="text-sm text-emerald-100/90">Consent captured and timestamped — ready to submit.</p>
+          </div>
+        </div>
+
+        <footer class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <button type="button" class="btn-back inline-flex items-center gap-2 font-display text-sm font-medium text-white/55 hover:text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            Back
+          </button>
+          <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <p class="text-center text-sm text-white/50 sm:mr-4">
+              Total <span class="font-display font-bold text-white" id="footer-total-4">$0 USD</span>
+            </p>
+            <button
+              type="button"
+              id="btn-submit"
+              class="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-techtic-accent to-[#e42d4d] px-8 py-3 font-display text-sm font-bold text-white shadow-lg shadow-techtic-accent/30 sm:min-w-[180px]"
+            >
+              Submit &amp; pay
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Success -->
+      <section id="panel-success" class="step-panel hidden text-center" data-step="success">
+        <div class="mx-auto flex max-w-md flex-col items-center py-8 md:py-16">
+          <div
+            class="flex h-20 w-20 items-center justify-center rounded-full bg-techtic-accent shadow-lg shadow-techtic-accent/40 ring-4 ring-techtic-accent/20"
+          >
+            <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h1 class="mt-8 font-display text-3xl font-bold text-white md:text-4xl">Request received</h1>
+          <p class="mt-4 text-white/70">
+            Reference <strong class="text-white" id="success-ref">#TX-000000</strong>.
+          </p>
+          <p class="mt-2 text-white/70">
+            Total charged: <strong class="text-white" id="success-total">$0 USD</strong>.
+          </p>
+          <p class="mt-2 text-sm text-white/55">
+            Track your verification anytime from <strong class="text-white">Track your request</strong> (link your portal here).
+          </p>
+          <a
+            href="index.html"
+            class="mt-10 inline-flex items-center justify-center rounded-lg bg-techtic-accent px-10 py-3 font-display text-sm font-bold text-white shadow-lg shadow-techtic-accent/25 transition hover:bg-white hover:text-techtic-accent"
+          >
+            Done
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var SERVICE_META = {
+          academic: { title: "Academic credential verification", price: 100 },
+          employment: { title: "Pre-employment / experience verification", price: 150 },
+          driving: { title: "Driving license verification", price: 80 },
+        };
+
+        var selected = {};
+        var step = 1;
+        var files = { cred: null, disc: null, supp: null };
+
+        function formatMoney(n) {
+          return "$" + n + " USD";
+        }
+
+        function total() {
+          var t = 0;
+          Object.keys(selected).forEach(function (id) {
+            if (selected[id]) t += SERVICE_META[id].price;
+          });
+          return t;
+        }
+
+        function syncTotals() {
+          var t = total();
+          var count = Object.keys(selected).filter(function (k) {
+            return selected[k];
+          }).length;
+          var totalEl = document.getElementById("order-total-display");
+          var countEl = document.getElementById("order-count-display");
+          var btn1 = document.getElementById("btn-continue-1");
+          if (totalEl) totalEl.textContent = formatMoney(t);
+          if (countEl)
+            countEl.textContent = count + " service" + (count !== 1 ? "s" : "") + " selected";
+          if (btn1) btn1.disabled = count === 0;
+
+          ["footer-total-2", "footer-total-3", "footer-total-4", "review-total"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = formatMoney(t);
+          });
+        }
+
+        function updateProgress() {
+          var segments = document.querySelectorAll(".progress-segment");
+          var n = step === "success" ? 4 : step;
+          segments.forEach(function (seg) {
+            var i = parseInt(seg.getAttribute("data-i"), 10);
+            if (n >= i) {
+              seg.classList.remove("bg-white/15");
+              seg.classList.add("bg-techtic-accent");
+            } else {
+              seg.classList.add("bg-white/15");
+              seg.classList.remove("bg-techtic-accent");
+            }
+          });
+          var wrap = document.getElementById("progress-wrap");
+          if (wrap) wrap.style.visibility = step === "success" ? "hidden" : "visible";
+        }
+
+        function showStep(s) {
+          step = s;
+          document.querySelectorAll(".step-panel").forEach(function (p) {
+            p.classList.add("hidden");
+          });
+          var panel =
+            s === "success"
+              ? document.getElementById("panel-success")
+              : document.getElementById("panel-" + s);
+          if (panel) panel.classList.remove("hidden");
+          updateProgress();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.querySelectorAll(".service-card").forEach(function (card) {
+          card.addEventListener("click", function () {
+            var id = card.getAttribute("data-id");
+            selected[id] = !selected[id];
+            card.setAttribute("aria-pressed", selected[id] ? "true" : "false");
+            var check = card.querySelector(".check-icon");
+            var ring = card.querySelector(".selection-ring");
+            if (check) check.classList.toggle("hidden", !selected[id]);
+            if (ring) {
+              if (selected[id]) {
+                ring.classList.add("border-techtic-accent", "bg-techtic-accent");
+                ring.classList.remove("border-white/25");
+              } else {
+                ring.classList.remove("border-techtic-accent", "bg-techtic-accent");
+                ring.classList.add("border-white/25");
+              }
+            }
+            if (selected[id]) {
+              card.classList.add("border-techtic-accent", "ring-1", "ring-techtic-accent/30");
+            } else {
+              card.classList.remove("border-techtic-accent", "ring-1", "ring-techtic-accent/30");
+            }
+            syncTotals();
+          });
+        });
+
+        document.getElementById("btn-continue-1").addEventListener("click", function () {
+          showStep(2);
+          syncTotals();
+        });
+
+        function bindFile(idInput, idLabel) {
+          var input = document.getElementById(idInput);
+          var label = document.getElementById(idLabel);
+          if (!input || !label) return;
+          input.addEventListener("change", function () {
+            var f = input.files && input.files[0];
+            if (f) {
+              label.textContent = f.name + " (" + Math.max(1, Math.round(f.size / 1024)) + " KB)";
+              label.classList.remove("hidden");
+            } else {
+              label.classList.add("hidden");
+            }
+          });
+        }
+        bindFile("file-cred", "file-cred-name");
+        bindFile("file-disc", "file-disc-name");
+        bindFile("file-supp", "file-supp-name");
+
+        document.getElementById("btn-download-letter").addEventListener("click", function () {
+          var blob = new Blob(
+            ["Techtic Verify — Disclosure letter (sample)\n\nSign and upload this placeholder or replace with your PDF."],
+            { type: "text/plain;charset=utf-8" }
+          );
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "techtic-verify-disclosure-letter.txt";
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+
+        document.querySelectorAll(".btn-back").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var panel = btn.closest(".step-panel");
+            var ds = panel && panel.getAttribute("data-step");
+            if (ds === "2") showStep(1);
+            else if (ds === "3") showStep(2);
+            else if (ds === "4") showStep(3);
+          });
+        });
+
+        document.getElementById("btn-continue-2").addEventListener("click", function () {
+          var name = document.getElementById("field-name").value.trim();
+          var email = document.getElementById("field-email").value.trim();
+          var phone = document.getElementById("field-phone").value.trim();
+          var issuer = document.getElementById("field-issuer").value.trim();
+          var cred = document.getElementById("file-cred").files.length;
+          var disc = document.getElementById("file-disc").files.length;
+
+          if (!name || !email || !phone || !issuer) {
+            alert("Please complete all required fields.");
+            return;
+          }
+          if (!cred || !disc) {
+            alert("Please upload the credential & ID and the signed disclosure letter.");
+            return;
+          }
+          showStep(3);
+          syncTotals();
+        });
+
+        function syncConsentChecks() {
+          document.querySelectorAll(".consent-cb").forEach(function (cb) {
+            var card = cb.closest(".consent-card");
+            if (!card) return;
+            var ring = card.querySelector(".consent-ring");
+            var tick = card.querySelector(".consent-tick");
+            if (tick) tick.classList.toggle("hidden", !cb.checked);
+            if (ring) {
+              ring.classList.toggle("border-techtic-accent", cb.checked);
+              ring.classList.toggle("bg-techtic-accent", cb.checked);
+              ring.classList.toggle("border-white/30", !cb.checked);
+            }
+          });
+        }
+
+        document.querySelectorAll(".consent-cb").forEach(function (cb) {
+          cb.addEventListener("change", syncConsentChecks);
+        });
+
+        document.getElementById("btn-continue-3").addEventListener("click", function () {
+          var ok =
+            document.getElementById("consent-auth").checked && document.getElementById("consent-terms").checked;
+          var err = document.getElementById("consent-error");
+          if (!ok) {
+            err.classList.remove("hidden");
+            return;
+          }
+          err.classList.add("hidden");
+          buildReview();
+          showStep(4);
+        });
+
+        function countryLabel(code) {
+          var sel = document.getElementById("field-country");
+          var opt = sel.querySelector('option[value="' + code + '"]');
+          return opt ? opt.textContent : code;
+        }
+
+        function buildReview() {
+          var ul = document.getElementById("review-services");
+          ul.innerHTML = "";
+          Object.keys(selected).forEach(function (id) {
+            if (!selected[id]) return;
+            var li = document.createElement("li");
+            li.className = "flex items-center justify-between gap-4 text-sm";
+            li.innerHTML =
+              '<span class="text-white/85">' +
+              SERVICE_META[id].title +
+              '</span><span class="font-display font-semibold text-white">$' +
+              SERVICE_META[id].price +
+              "</span>";
+            ul.appendChild(li);
+          });
+
+          var cc = document.getElementById("field-phone-cc").value;
+          var phone = cc + " " + document.getElementById("field-phone").value.trim();
+          var country = document.getElementById("field-country").value;
+          var credN = document.getElementById("file-cred").files.length ? 1 : 0;
+          var discN = document.getElementById("file-disc").files.length ? 1 : 0;
+          var suppN = document.getElementById("file-supp").files.length ? 1 : 0;
+
+          var dl = document.getElementById("review-details");
+          var rows = [
+            ["Full name", document.getElementById("field-name").value.trim()],
+            ["Email", document.getElementById("field-email").value.trim()],
+            ["Phone", phone],
+            ["Country", country + " · " + countryLabel(country)],
+            ["Issuer", document.getElementById("field-issuer").value.trim()],
+          ];
+          var ref = document.getElementById("field-ref").value.trim();
+          if (ref) rows.push(["Credential ref", ref]);
+          rows.push([
+            "Documents",
+            credN + " credential · " + discN + " disclosure · " + suppN + " supporting",
+          ]);
+
+          dl.innerHTML = rows
+            .map(function (r) {
+              return (
+                '<div class="sm:col-span-1"><dt class="text-white/45">' +
+                r[0] +
+                '</dt><dd class="mt-1 font-medium text-white">' +
+                escapeHtml(r[1]) +
+                "</dd></div>"
+              );
+            })
+            .join("");
+        }
+
+        function escapeHtml(s) {
+          var d = document.createElement("div");
+          d.textContent = s;
+          return d.innerHTML;
+        }
+
+        function randomRef() {
+          var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+          var out = "";
+          for (var i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+          return "TX-" + out;
+        }
+
+        document.getElementById("btn-submit").addEventListener("click", function () {
+          document.getElementById("success-ref").textContent = "#" + randomRef();
+          document.getElementById("success-total").textContent = formatMoney(total());
+          showStep("success");
+        });
+
+        syncTotals();
+        updateProgress();
+        syncConsentChecks();
+      })();
+    </script>
+  </body>
+</html>
